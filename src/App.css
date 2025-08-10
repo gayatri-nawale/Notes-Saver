@@ -1,0 +1,210 @@
+:root{
+  --bg: #212121;       /* main background (not pure black) */
+  --card: #2b2b2b;     /* slightly lighter card color */
+  --muted: rgba(255,255,255,0.78);
+  --muted-2: rgba(255,255,255,0.66);
+  --accent: #90caf9;   /* subtle accent for buttons */
+  --glass: rgba(255,255,255,0.04);
+}
+
+/* Page */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+/* Container */
+.notes-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Form area */
+.note-form {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Inputs that match theme */
+.note-form input,
+.note-form textarea {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #ffffff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.note-form input::placeholder,
+.note-form textarea::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.note-form input:focus,
+.note-form textarea:focus {
+  border-color: rgba(144,202,249,0.9);
+  box-shadow: 0 4px 14px rgba(144,202,249,0.06);
+}
+
+/* Buttons (form and actions) */
+.btn {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.btn.add {
+  background: var(--accent);
+  color: #021029;
+}
+
+.btn.save {
+  background: #66bb6a;
+  color: #021029;
+}
+
+.btn.cancel {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+
+.btn.small {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* grid of cards */
+.notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+/* each card: fixed height, scrollable description area */
+.note-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  height: 260px;               /* fixed card height */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  overflow: hidden;
+}
+
+.note-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+}
+
+/* title: single-line with ellipsis */
+.note-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* description area — this scrolls if too long */
+.note-details {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 6px; /* space for scrollbar */
+}
+
+.note-details p {
+  margin: 0;
+  color: var(--muted-2);
+  line-height: 1.45;
+  font-size: 14px;
+  word-wrap: break-word;
+  white-space: pre-wrap; /* keep line breaks if present */
+}
+
+/* custom scrollbar for the description */
+.note-details::-webkit-scrollbar {
+  width: 8px;
+}
+.note-details::-webkit-scrollbar-track {
+  background: transparent;
+}
+.note-details::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+}
+
+/* actions row */
+.note-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* left action buttons */
+.left-actions { display: flex; gap: 8px; }
+
+/* right copy area */
+.copy-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* small "Copied!" label */
+.copied {
+  margin-left: 8px;
+  font-size: 13px;
+  color: #b2dfdb;
+  font-weight: 600;
+}
+
+/* empty state */
+.empty {
+  color: rgba(255,255,255,0.6);
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* nice responsive tweaks for small screens */
+@media (max-width: 640px) {
+  body { padding: 16px; }
+  .note-card { height: 260px; } /* keep height consistent */
+  .note-form { padding: 12px; }
+}
